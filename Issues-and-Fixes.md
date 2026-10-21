@@ -144,3 +144,7 @@ Status key: ✅ fixed and confirmed in a test run · 🧪 fixed, waiting for a t
 * **Symptom:** downloads of new builds came out as 0-byte files.
 * **Cause:** test processes that had finished (XeFu exited) stayed open, kept logging at debug level for hours, and reached up to 31 GB per run.
 * **Fix:** the logs were cleared; the log file now stops at 2 GB (`log_file_max_mb`), and with relaunch off Xenia exits when the test ends. `6bf7a85`
+
+### 30. Silent crash while checking the game's code section 🔍 investigating
+* **Symptom:** with build `6bf7a85`, Xenia closes by itself about 4 seconds in, while the Xbox kernel is hashing `.text` (the first section). No error message and no crash line in the log. It happened twice in a row. The previous build got through `.text` fine.
+* **Next step:** Xenia now writes a crash dump (`xenia_crash.dmp` beside the exe) on an unhandled exception (`a46c86f`), so the next run should show where it crashes.
